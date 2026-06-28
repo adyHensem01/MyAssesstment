@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: transaction-app
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/maybank_assessment
+    username: postgres
+    password: admin123
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    com.assessment.transactionapp: INFO
+    org.hibernate.SQL: WARN
+
+app:
+  batch:
+    auto-run-on-startup: false   
+
+  security:
+    jwt:
+      # Demo-only secret. For anything beyond a local demo, move this to an
+      # environment variable and use a long random value (32+ bytes).
+      secret: "maybank-case-study-super-secret-key-change-me-1234567890"
+      expiration-ms: 3600000   # 1 hour
+
+    # Single hardcoded admin account - see AuthService for why (the brief asks
+    # for "must have authentication", not full user management).
+    admin-username: admin
+    # This is the BCrypt hash of "admin123" - that's the password to log in with.
+    admin-password-hash: "$2b$10$yZG1K9Gw/rpLL9L6PdsnE.FFFHJe6orYTc1HOnbjqRREbthXOE/WO"
